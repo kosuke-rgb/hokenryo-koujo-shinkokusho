@@ -321,6 +321,17 @@ footer.site-footer a { color: var(--accent); }
   .ref-table th:first-child, .ref-table td:first-child { min-width: 5em; position: sticky; left: 0; z-index: 1; background: var(--bg); box-shadow: 1px 0 0 var(--line); }
   .ref-table tr.best td:first-child, .ref-table tr.total td:first-child, .ref-table tr.next td:first-child, .ref-table tr.highlight td:first-child { background: var(--best-bg, var(--bg)); }
 }
+/* スマホでは横長の早見表をカード表示に（2026-11-23） */
+@media (max-width: 600px) {
+  .ref-table table.stack, .ref-table table.stack tbody, .ref-table table.stack tr, .ref-table table.stack td { display: block; width: auto; }
+  .ref-table table.stack thead { display: none; }
+  .ref-table table.stack tr { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 0.6rem; padding: 0.35rem 0.7rem; }
+  .ref-table table.stack td { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; border: 0; padding: 0.22rem 0; text-align: right; position: static; box-shadow: none; min-width: 0; background: none; font-size: 0.86rem; white-space: normal; }
+  .ref-table table.stack td > span { text-align: right; white-space: nowrap; }
+  .ref-table table.stack td::before { content: attr(data-label); color: var(--muted); text-align: left; font-weight: 400; flex: 1 1 auto; }
+  .ref-table table.stack td:first-child { display: block; text-align: left; font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 0.35rem; margin-bottom: 0.2rem; }
+  .ref-table table.stack td:first-child::before { content: none; }
+}
 </style>
 </head>
 <body>
@@ -490,15 +501,15 @@ footer.site-footer a { color: var(--accent); }
     <h2>生命保険料控除でいくら戻る？早見表</h2>
     <p>生命保険料控除で安くなるのは、所得税（年末調整で戻る）と翌年の住民税です。新契約の一般の生命保険料（死亡保険・学資保険など）だけを払っている場合の、1年間に安くなる税金の目安です。</p>
     <div class="ref-table" style="overflow-x:auto">
-      <table style="white-space:nowrap">
+      <table class="stack" style="white-space:nowrap">
         <thead><tr><th>年間の保険料</th><th class="num">所得税の控除額</th><th class="num">住民税の控除額</th><th class="num">税率5%</th><th class="num">税率10%</th><th class="num">税率20%</th></tr></thead>
         <tbody>
-          <tr><td>1万円</td><td class="num nw">10,000円</td><td class="num nw">10,000円</td><td class="num nw">1,511円</td><td class="num nw">2,021円</td><td class="num nw">3,042円</td></tr>
-          <tr><td>2万円</td><td class="num nw">20,000円</td><td class="num nw">16,000円</td><td class="num nw">2,621円</td><td class="num nw">3,642円</td><td class="num nw">5,684円</td></tr>
-          <tr><td>4万円</td><td class="num nw">30,000円</td><td class="num nw">24,000円</td><td class="num nw">3,932円</td><td class="num nw">5,463円</td><td class="num nw">8,526円</td></tr>
-          <tr><td>6万円</td><td class="num nw">35,000円</td><td class="num nw">28,000円</td><td class="num nw">4,587円</td><td class="num nw">6,374円</td><td class="num nw">9,947円</td></tr>
-          <tr><td>8万円以上</td><td class="num nw">40,000円</td><td class="num nw">28,000円</td><td class="num nw">4,842円</td><td class="num nw">6,884円</td><td class="num nw">10,968円</td></tr>
-          <tr class="total"><td>3区分とも上限（一般・介護医療・個人年金）</td><td class="num nw">120,000円</td><td class="num nw">70,000円</td><td class="num nw">13,126円</td><td class="num nw">19,252円</td><td class="num nw">31,504円</td></tr>
+          <tr><td data-label="年間の保険料">1万円</td><td class="num nw" data-label="所得税の控除額"><span>10,000円</span></td><td class="num nw" data-label="住民税の控除額"><span>10,000円</span></td><td class="num nw" data-label="税率5%"><span>1,511円</span></td><td class="num nw" data-label="税率10%"><span>2,021円</span></td><td class="num nw" data-label="税率20%"><span>3,042円</span></td></tr>
+          <tr><td data-label="年間の保険料">2万円</td><td class="num nw" data-label="所得税の控除額"><span>20,000円</span></td><td class="num nw" data-label="住民税の控除額"><span>16,000円</span></td><td class="num nw" data-label="税率5%"><span>2,621円</span></td><td class="num nw" data-label="税率10%"><span>3,642円</span></td><td class="num nw" data-label="税率20%"><span>5,684円</span></td></tr>
+          <tr><td data-label="年間の保険料">4万円</td><td class="num nw" data-label="所得税の控除額"><span>30,000円</span></td><td class="num nw" data-label="住民税の控除額"><span>24,000円</span></td><td class="num nw" data-label="税率5%"><span>3,932円</span></td><td class="num nw" data-label="税率10%"><span>5,463円</span></td><td class="num nw" data-label="税率20%"><span>8,526円</span></td></tr>
+          <tr><td data-label="年間の保険料">6万円</td><td class="num nw" data-label="所得税の控除額"><span>35,000円</span></td><td class="num nw" data-label="住民税の控除額"><span>28,000円</span></td><td class="num nw" data-label="税率5%"><span>4,587円</span></td><td class="num nw" data-label="税率10%"><span>6,374円</span></td><td class="num nw" data-label="税率20%"><span>9,947円</span></td></tr>
+          <tr><td data-label="年間の保険料">8万円以上</td><td class="num nw" data-label="所得税の控除額"><span>40,000円</span></td><td class="num nw" data-label="住民税の控除額"><span>28,000円</span></td><td class="num nw" data-label="税率5%"><span>4,842円</span></td><td class="num nw" data-label="税率10%"><span>6,884円</span></td><td class="num nw" data-label="税率20%"><span>10,968円</span></td></tr>
+          <tr class="total"><td data-label="年間の保険料">3区分とも上限（一般・介護医療・個人年金）</td><td class="num nw" data-label="所得税の控除額"><span>120,000円</span></td><td class="num nw" data-label="住民税の控除額"><span>70,000円</span></td><td class="num nw" data-label="税率5%"><span>13,126円</span></td><td class="num nw" data-label="税率10%"><span>19,252円</span></td><td class="num nw" data-label="税率20%"><span>31,504円</span></td></tr>
         </tbody>
       </table>
     </div>
