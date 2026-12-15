@@ -333,6 +333,28 @@ footer.site-footer a { color: var(--accent); }
   .ref-table table.stack td:first-child::before { content: none; }
 }
 </style>
+<style>
+.checklist-box { border: 2px solid var(--accent); border-radius: 12px; padding: 1.3rem 1.4rem; margin: 2.5rem 0; }
+.checklist-box h2 { margin: 0 0 0.4rem; }
+.checklist-box .cl-sub { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.9rem; }
+.checklist-box ul.cl-items { list-style: none; margin: 0; padding: 0; }
+.checklist-box ul.cl-items li { border-top: 1px solid var(--line); padding: 0.65rem 0; }
+.checklist-box ul.cl-items li:first-child { border-top: none; }
+.checklist-box ul.cl-items label { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; line-height: 1.6; }
+.checklist-box ul.cl-items input { margin-top: 0.35rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--accent); }
+.checklist-box ul.cl-items li.done span.cl-text { color: var(--muted); text-decoration: line-through; }
+.checklist-box .cl-link { display: inline-block; font-size: 0.82rem; margin: 0.15rem 0 0 1.7rem; color: var(--accent); }
+.checklist-box .cl-progress { font-weight: 700; color: var(--accent); margin: 0.2rem 0 0.8rem; }
+.checklist-box .cl-cal { margin: 1rem 0 0; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
+.checklist-box .cl-cal h3 { font-size: 0.95rem; margin: 0 0 0.5rem; }
+.checklist-box .cl-cal li { list-style: none; margin: 0 0 0.55rem; font-size: 0.88rem; }
+.checklist-box .cl-cal ul { padding: 0; margin: 0; }
+.checklist-box .cl-btn { display: inline-block; font-size: 0.78rem; border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 6px; padding: 0.15rem 0.55rem; margin: 0.2rem 0.3rem 0 0; text-decoration: none; cursor: pointer; font-family: inherit; }
+.checklist-box .cl-btn:hover { background: var(--accent); color: #fff; }
+.checklist-box .cl-actions { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.checklist-box .cl-note { font-size: 0.78rem; color: var(--muted); margin: 0.7rem 0 0; }
+@media print { .checklist-box .cl-actions, .checklist-box .cl-cal .cl-btn { display: none; } }
+</style>
 </head>
 <body>
 <div class="page">
@@ -436,9 +458,16 @@ footer.site-footer a { color: var(--accent); }
 
   <div class="pr-box" id="furusatoBox">
     <span class="pr-label">12月31日まで</span>
+    <p class="pr-lede" id="furusatoDyn" hidden></p>
     <p class="pr-lede">2026年分のふるさと納税は<strong>12月31日の寄附まで</strong>です。年末調整が終わる今の時期は年収がほぼ確定しているので、上限額をいちばん正確に出せます。申告書が書けたら、年収を入れるだけで自己負担2,000円で寄附できる上限額を計算できます。</p>
     <div class="pr-banner pr-cta-wrap">
       <a href="https://webtools-labs.com/furusato-nozei-keisan/?from=hokenryo" id="furusatoLink" class="pr-cta">ふるさと納税の上限額を計算する</a>
+    </div>
+    <p class="pr-lede furusato-shops-lede">上限額の目安が分かっている方は、ここからそのままお礼の品を選んで寄附できます（カード決済なら12月31日の申し込みまで今年分）。</p>
+    <div class="pr-banner pr-cta-wrap">
+      <a href="https://a.r10.to/hg49bK" target="_blank" rel="nofollow noopener" class="pr-cta">楽天ふるさと納税でお礼の品を探す</a>
+      <a href="https://px.a8.net/svt/ejp?a8mat=4BILSV+CY6GZM+54OC+5YJRM" rel="nofollow" class="pr-cta" style="margin-left:0.6rem;">au PAY ふるさと納税で探す</a>
+      <img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BILSV+CY6GZM+54OC+5YJRM" alt="">
     </div>
   </div>
 
@@ -566,6 +595,40 @@ footer.site-footer a { color: var(--accent); }
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 
+
+  <section class="checklist-box" id="checklist" data-key="nencho-kakutei-2026" data-title="年末調整のあと〜確定申告 やることチェック表（無料）">
+    <h2>年末調整のあと〜確定申告 やることチェック表（無料）</h2>
+    <p class="cl-sub">保険料控除申告書を出したあとも、年明けの3月までに確かめておきたいことがあります。終わったものにチェックを入れていけば、次にこのページを開いたときも残っています。</p>
+    <p class="cl-progress"></p>
+    <ul class="cl-items">
+      <li><label><input type="checkbox" value="nencho"><span class="cl-text">保険料控除申告書を勤務先に出した（控除証明書も添付した）</span></label></li>
+      <li><label><input type="checkbox" value="furusato"><span class="cl-text">2026年分のふるさと納税を12月31日までに済ませた（しない場合もチェック）</span></label>
+        <a class="cl-link" href="https://webtools-labs.com/furusato-nozei-keisan/">→ 上限額を計算する</a></li>
+      <li><label><input type="checkbox" value="onestop"><span class="cl-text">ワンストップ特例の申請書を出した（2027年1月10日必着・5自治体まで）</span></label>
+        <a class="cl-link" href="https://webtools-labs.com/kakutei-shinkoku-2027/">→ 確定申告とワンストップ特例の違い</a></li>
+      <li><label><input type="checkbox" value="gensen"><span class="cl-text">源泉徴収票を受け取り、年末調整の結果（所得税額）を確かめた</span></label>
+        <a class="cl-link" href="https://webtools-labs.com/gensen-choshuhyo-checker/">→ 源泉徴収票の見方・計算チェッカー</a></li>
+      <li><label><input type="checkbox" value="iryou"><span class="cl-text">医療費が年10万円（所得200万円未満の人は所得の5%）を超えたか確かめた</span></label>
+        <a class="cl-link" href="https://webtools-labs.com/iryouhi-koujo-keisan/">→ 医療費控除を計算する</a></li>
+      <li><label><input type="checkbox" value="kakutei"><span class="cl-text">確定申告が必要か・したほうが得かを確かめた（副業20万円超・6自治体以上の寄附など）</span></label>
+        <a class="cl-link" href="https://webtools-labs.com/kakutei-shinkoku-2027/">→ 確定申告2027まとめ</a></li>
+    </ul>
+    <div class="cl-cal">
+      <h3>締め切りをカレンダーに入れておく（3日前に通知）</h3>
+      <ul>
+        <li data-date="2026-12-31" data-title="ふるさと納税（2026年分）の締め切り" data-url="https://webtools-labs.com/furusato-nozei-keisan/"><strong>12月31日（木）ふるさと納税（2026年分）の締め切り</strong><br><a class="cl-btn cl-gcal" href="#" target="_blank" rel="noopener">Googleカレンダーに登録</a><button type="button" class="cl-btn cl-ics">iPhone・Outlookに登録（.ics）</button></li>
+        <li data-date="2027-01-10" data-title="ワンストップ特例申請書の必着日" data-url="https://webtools-labs.com/kakutei-shinkoku-2027/"><strong>1月10日（日）ワンストップ特例の申請書 必着</strong><br><a class="cl-btn cl-gcal" href="#" target="_blank" rel="noopener">Googleカレンダーに登録</a><button type="button" class="cl-btn cl-ics">iPhone・Outlookに登録（.ics）</button></li>
+        <li data-date="2027-02-16" data-title="確定申告の受付開始" data-url="https://webtools-labs.com/kakutei-shinkoku-2027/"><strong>2月16日（火）確定申告の受付開始（還付申告は1月から出せます）</strong><br><a class="cl-btn cl-gcal" href="#" target="_blank" rel="noopener">Googleカレンダーに登録</a><button type="button" class="cl-btn cl-ics">iPhone・Outlookに登録（.ics）</button></li>
+        <li data-date="2027-03-15" data-title="確定申告の締め切り" data-url="https://webtools-labs.com/kakutei-shinkoku-2027/"><strong>3月15日（月）確定申告の締め切り</strong><br><a class="cl-btn cl-gcal" href="#" target="_blank" rel="noopener">Googleカレンダーに登録</a><button type="button" class="cl-btn cl-ics">iPhone・Outlookに登録（.ics）</button></li>
+      </ul>
+    </div>
+    <div class="cl-actions">
+      <a class="cl-btn cl-line" href="#" target="_blank" rel="noopener">LINEで自分に送る（あとで開ける）</a>
+      <button type="button" class="cl-btn cl-print">印刷する</button>
+      <button type="button" class="cl-btn cl-reset">チェックを全部外す</button>
+    </div>
+    <p class="cl-note">チェックした内容は、この端末のブラウザにだけ保存されます（サーバーには送られません）。同じ端末でこのページを開けば、続きから使えます。</p>
+  </section>
   <section class="related-tools" id="nencho-tools">
     <h2>年末調整の書類別ツール（2026年・令和8年分）</h2>
     <p style="font-size:0.88rem;color:var(--muted);margin:0 0 0.6rem;">年末調整では、勤務先に出す書類ごとに計算が必要です。書類の順にまとめました。</p>
@@ -850,6 +913,7 @@ footer.site-footer a { color: var(--accent); }
     html += '<tr><td></td><td>生命保険料控除（最高7万円）＋地震保険料控除（最高2.5万円）</td><td class="num">' + yen(r.lifeRT + r.quakeRT) + '</td></tr>';
     resultBody.innerHTML = html;
     capHint(r.A, r.B, r.C, r.D, r.E, r.kids);
+    window.__lastSave = saveIT + saveRT; if (window.__onSave) window.__onSave(saveIT + saveRT);
 
     setShareLinks('保険料控除申告書を計算したら、生命保険料控除' + yen(r.life) + '・地震保険料控除' + yen(r.quake) + 'で、年に約' + yen(saveIT + saveRT) + '安くなる計算でした\n\n保険料控除申告書 計算ツール', 'https://webtools-labs.com/hokenryo-koujo-shinkokusho/');
   }
@@ -900,10 +964,10 @@ footer.site-footer a { color: var(--accent); }
 <script>
 // A8広告のクリックをGA4に記録（どのページ・どの広告がクリックされたか）
 document.addEventListener('click', function (e) {
-  var a = e.target.closest ? e.target.closest('a[href*="px.a8.net"]') : null;
+  var a = e.target.closest ? e.target.closest('a[href*="px.a8.net"], a[href*="a.r10.to"]') : null;
   if (!a || typeof gtag !== 'function') return;
   var m = a.href.match(/a8mat=([^&]+)/);
-  gtag('event', 'pr_click', { ad_id: m ? decodeURIComponent(m[1]) : '', ad_text: a.textContent.trim().slice(0, 80) });
+  gtag('event', 'pr_click', { ad_id: m ? decodeURIComponent(m[1]) : a.href.replace(/^https?:\/\//, ''), ad_text: a.textContent.trim().slice(0, 80) });
 });
 </script>
 <script>
@@ -928,6 +992,107 @@ document.addEventListener('click', function (e) {
   update();
   link.addEventListener('click', function () {
     if (typeof gtag === 'function') gtag('event', 'furusato_handoff', { from_page: 'hokenryo' });
+  });
+})();
+</script>
+<script>
+// ふるさと納税の枠: 残り日数を表示し、2027年になったら隠す（年内の寄附が今年分になるため）
+(function () {
+  var box = document.getElementById('furusatoBox');
+  if (!box) return;
+  var end = new Date('2026-12-31T23:59:59+09:00').getTime();
+  var now = Date.now();
+  if (now > end) { box.style.display = 'none'; return; }
+  var days = Math.ceil((end - now) / 86400000);
+  var label = box.querySelector('.pr-label');
+  if (label) label.textContent = '12月31日まで（あと' + days + '日）・PR';
+})();
+</script>
+<script>
+// 計算結果（控除で安くなる額）に合わせて、ふるさと納税の枠の一言を変える
+(function () {
+  var el = document.getElementById('furusatoDyn');
+  if (!el) return;
+  function yen(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }
+  window.__onSave = function (save) {
+    if (!(save > 0)) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = '入力した保険料なら、控除で税金が<strong>年に約' + yen(save) + '</strong>安くなります。ふるさと納税はこれとは別枠で、自己負担2,000円でお礼の品を受け取れます。保険料の控除が増えると上限額はわずかに下がるので、上限額を確かめてから寄附すると安心です。';
+  };
+  if (typeof window.__lastSave === 'number') window.__onSave(window.__lastSave);
+})();
+</script>
+<script>
+// 無料チェック表: チェックはこの端末のブラウザに保存（次に開いたときも残る）。締め切りはカレンダーに登録できる
+(function () {
+  var boxes = document.querySelectorAll('.checklist-box[data-key]');
+  Array.prototype.forEach.call(boxes, function (box) {
+    var key = 'wtl-checklist-' + box.getAttribute('data-key');
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { state = {}; }
+    var inputs = box.querySelectorAll('ul.cl-items input[type=checkbox]');
+    var prog = box.querySelector('.cl-progress');
+    function update() {
+      var done = 0;
+      Array.prototype.forEach.call(inputs, function (i) {
+        i.closest('li').classList.toggle('done', i.checked);
+        if (i.checked) done++;
+      });
+      if (prog) prog.textContent = done === inputs.length ? 'すべて完了しました（' + done + '/' + inputs.length + '）' : '完了 ' + done + '/' + inputs.length;
+    }
+    Array.prototype.forEach.call(inputs, function (i) {
+      i.checked = !!state[i.value];
+      i.addEventListener('change', function () {
+        state[i.value] = i.checked;
+        try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+        update();
+        if (i.checked && typeof gtag === 'function') gtag('event', 'checklist_check', { list: box.getAttribute('data-key'), item: i.value });
+      });
+    });
+    update();
+
+    // 締め切り: 過ぎたものは隠す。Googleカレンダーと、iPhoneなど向けの.icsファイル
+    var now = Date.now();
+    Array.prototype.forEach.call(box.querySelectorAll('.cl-cal li[data-date]'), function (li) {
+      var d = li.getAttribute('data-date');
+      if (new Date(d + 'T23:59:59+09:00').getTime() < now) { li.style.display = 'none'; return; }
+      var title = li.getAttribute('data-title');
+      var url = li.getAttribute('data-url');
+      var ymd = d.replace(/-/g, '');
+      var next = new Date(d + 'T12:00:00+09:00'); next.setDate(next.getDate() + 1);
+      var ymd2 = next.getFullYear() + ('0' + (next.getMonth() + 1)).slice(-2) + ('0' + next.getDate()).slice(-2);
+      var details = title + '\n確認・計算はこちら: ' + url;
+      var g = li.querySelector('a.cl-gcal');
+      g.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + ymd + '/' + ymd2 + '&details=' + encodeURIComponent(details);
+      g.addEventListener('click', function () { if (typeof gtag === 'function') gtag('event', 'calendar_add', { list: box.getAttribute('data-key'), date: d, type: 'google' }); });
+      li.querySelector('button.cl-ics').addEventListener('click', function () {
+        var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//webtools-labs//checklist//JA', 'BEGIN:VEVENT',
+          'UID:' + ymd + '-' + box.getAttribute('data-key') + '@webtools-labs.com',
+          'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+          'DTSTART;VALUE=DATE:' + ymd, 'DTEND;VALUE=DATE:' + ymd2,
+          'SUMMARY:' + title, 'DESCRIPTION:' + details.replace(/\n/g, '\\n'), 'URL:' + url,
+          'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'END:VALARM',
+          'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+        a.download = 'webtools-labs-' + ymd + '.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        if (typeof gtag === 'function') gtag('event', 'calendar_add', { list: box.getAttribute('data-key'), date: d, type: 'ics' });
+      });
+    });
+
+    var line = box.querySelector('a.cl-line');
+    if (line) {
+      line.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(box.getAttribute('data-title') + '\n' + location.href.split('#')[0] + '#' + box.id);
+      line.addEventListener('click', function () { if (typeof gtag === 'function') gtag('event', 'checklist_line', { list: box.getAttribute('data-key') }); });
+    }
+    var pr = box.querySelector('button.cl-print');
+    if (pr) pr.addEventListener('click', function () { window.print(); });
+    var rs = box.querySelector('button.cl-reset');
+    if (rs) rs.addEventListener('click', function () {
+      state = {}; try { localStorage.removeItem(key); } catch (e) {}
+      Array.prototype.forEach.call(inputs, function (i) { i.checked = false; }); update();
+    });
   });
 })();
 </script>
